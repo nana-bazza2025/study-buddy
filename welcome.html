@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Study Buddy</title>
+    <meta name="description" content="Your cute and friendly study companion PWA.">
+    <meta name="theme-color" content="#0B1E33">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            /* For animation containment */
+        }
+
+        .welcome-page-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .welcome-card {
+            padding: 50px 40px;
+            border-radius: 30px;
+            color: #ffffff;
+            /* White font */
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(52, 152, 219, 0.4);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: floatUp 1s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+        /* Decorative twist */
+        .welcome-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        /* Heading - Grey as requested */
+        .welcome-title {
+            font-size: 3rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+            color: #E0E0E0;
+            /* Light Grey to be visible on blue, or if they meant dark grey? "Grey" usually implies distinct. #D3D3D3 or #BDC3C7. Let's try #BDC3C7 (Silver) or #7F8C8D (Concrete) - Concrete on Blue might be low contrast. I'll stick to a very light grey/silver to look good on blue, as "Grey" on blue is tricky. Wait, if the background is basic blue, dark grey looks bad. I will assume they want a silvery grey. */
+            color: #BDC3C7;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .enter-btn {
+            background-color: #BDC3C7;
+            /* Matching the grey title */
+            color: #2C3E50;
+            /* Dark text for contrast on grey button */
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+        }
+
+        .enter-btn:hover {
+            background-color: #ffffff;
+            color: #9B59B6;
+            /* Purple as requested */
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+
+            100% {
+                left: 150%;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const profile = JSON.parse(localStorage.getItem('sb_profile'));
+            if (profile) {
+                if (profile.gender === 'Girl') {
+                    document.body.classList.add('theme-girl');
+                } else if (profile.gender === 'Boy') {
+                    document.body.classList.add('theme-boy');
+                }
+            }
+        });
+    </script>
+</head>
+
+<body class="unisex-view">
+
+    <div class="welcome-page-container">
+        <div class="welcome-card">
+            <!-- Removed Image -->
+            <h1 class="welcome-title">Study Buddy</h1>
+            <h2 class="welcome-subtitle">Your friendly study companion</h2>
+
+            <p class="welcome-text">
+                I'm here to help you focus, stay motivated, and have fun while studying!
+            </p>
+
+            <a href="profile.html" class="enter-btn">
+                Enter App
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>

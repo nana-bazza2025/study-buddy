@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Study Buddy</title>
+    <meta name="description" content="Your cute and friendly study companion PWA.">
+    <meta name="theme-color" content="#1ABC9C">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="icon.png">
+</head>
+
+<body class="unisex-view">
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                    <span class="back-arrow"></span>
+                    <h1 style="color: white;">Profile</h1>
+                </a>
+            </div>
+        </header>
+
+        <!-- Profile / Info Card Redesigned -->
+        <section id="profile-card" class="card profile-card-container active-section">
+            <h2 style="text-align: center; border: none; font-size: 1.8rem; margin-bottom: 30px;">Join us</h2>
+
+            <form id="profile-form" class="profile-form">
+
+                <span class="form-section-title">About You</span>
+
+                <div class="input-group">
+                    <input type="text" id="nickname" class="styled-input" placeholder="Your Nickname"
+                        style="padding-left: 15px;" required>
+                </div>
+
+                <div class="gender-selector">
+                    <label class="gender-option">
+                        <input type="radio" name="gender" value="Boy">
+                        <span class="gender-label">
+                            <span class="gender-shape circle"></span> Boy
+                        </span>
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" name="gender" value="Girl">
+                        <span class="gender-label">
+                            <span class="gender-shape triangle"></span> Girl
+                        </span>
+                    </label>
+                </div>
+
+                <span class="form-section-title" style="margin-top: 20px;">Pick Your Avatar</span>
+
+                <div class="avatar-grid-modern" id="avatar-container">
+                    <!-- Avatars injected by JS -->
+                </div>
+                <input type="hidden" id="selected-avatar" value="">
+
+                <div class="text-center mt-2">
+                    <button type="submit" class="btn-primary"
+                        style="width: 100%; padding: 15px; font-size: 1.2rem; border-radius: 30px;">Save &
+                        Continue</button>
+                    <!-- Back button removed from flow as per previous user request, but can be added if needed -->
+                </div>
+            </form>
+
+            <!-- View Mode -->
+            <div id="profile-view" class="hidden text-center">
+                <div style="font-size: 4rem; margin-bottom: 20px;" id="profile-avatar-display"></div>
+                <h3 style="margin-bottom: 5px;">Welcome back, <span id="profile-nickname-display"
+                        style="color:#7F8C8D;">User</span>!</h3>
+                <p style="color: #666; margin-bottom: 30px;">Ready to learn something new today?</p>
+
+                <a href="index.html" class="btn-primary"
+                    style="text-decoration: none; display: inline-block; padding: 15px 40px; border-radius: 30px; font-size: 1.2rem;">Go
+                    to Dashboard</a>
+                <br>
+                <button id="edit-profile-btn" class="btn-secondary"
+                    style="margin-top: 20px; background: transparent; color: #888; font-size: 0.9rem;">Edit
+                    Profile</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Animation Overlay -->
+    <div id="animation-overlay">
+        <div class="grad-cap">🎓</div>
+        <div class="welcome-message">WELCOME!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

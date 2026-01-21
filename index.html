@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy</title>
+    <meta name="description" content="Your cute and friendly study companion PWA.">
+    <meta name="theme-color" content="#1ABC9C">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="text-color-overrides.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <!-- Favicon (using icon for now) -->
+    <link rel="icon" type="image/png" href="icon.png">
+</head>
+
+<body>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-view" class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <button id="hamburger-btn" aria-label="Open Menu">
+                    <span class="hamburger-icon">☰</span>
+                </button>
+                <div class="logo-area">
+                    <img src="icon.png" alt="Study Buddy Icon">
+                    <h1>Study Buddy</h1>
+                </div>
+            </div>
+
+            <!-- Profile Dropdown (Kept on right) -->
+            <div class="profile-dropdown-container">
+                <button id="profile-menu-btn" aria-label="Open Profile Menu" class="profile-icon-btn">
+                    <span id="header-avatar-icon">👤</span>
+                </button>
+                <div id="profile-dropdown-menu" class="dropdown-menu hidden">
+                    <div class="dropdown-header">
+                        <span id="dropdown-name">User</span>
+                    </div>
+                    <button id="logout-btn" class="dropdown-item text-danger">Log Out</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Side Navigation Menu -->
+        <nav id="side-menu" class="side-menu hidden">
+            <button id="close-menu-btn" class="close-btn">&times;</button>
+            <ul>
+                <li><a href="#" data-target="about-app" class="nav-link">About the App</a></li>
+                <li><a href="#" data-target="home-quotes" class="nav-link active">Home</a></li>
+                <li><a href="#" data-target="downtime" class="nav-link">Downtime</a></li>
+                <li><a href="#" data-target="smart-shelf" class="nav-link">Smart Shelf</a></li>
+                <li><a href="#" data-target="shiny-stars" class="nav-link">Shiny Stars</a></li>
+                <li><a href="#" data-target="your-biggest-buddy" class="nav-link">Your Biggest Buddy</a></li>
+            </ul>
+        </nav>
+        <div id="menu-overlay" class="menu-overlay hidden"></div>
+
+        <!-- Greeting placeholder -->
+        <div id="header-greeting"
+            style="text-align: center; font-weight:bold; color: #2C3E50; font-size: 1.5rem; margin-bottom: 20px; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
+        </div>
+
+        <!-- About the App Section -->
+        <section id="about-app" class="card">
+            <h2>About the App 📱</h2>
+            <div class="text-center">
+                <p>Study Buddy is your interactive AI-powered productivity companion, designed to make learning
+                    engaging, organized, and emotionally supportive.</p>
+                <div style="font-size: 3rem; margin-top: 20px;">📖</div>
+            </div>
+        </section>
+
+        <!-- Main Home Content: Quotes Widgets -->
+        <section id="home-quotes" class="content-section active-section">
+            <div id="reminder-widget" class="reminder-widget">
+                <h3 style="color: #2C3E50;">🔔 Upcoming Reminders</h3>
+                <div id="reminder-list" class="reminder-list"></div>
+            </div>
+
+            <div class="quotes-grid">
+                <!-- Motivational Widget -->
+                <div class="quote-widget-card motivational-widget">
+                    <div class="widget-header">
+                        <h3>Motivational Quotes</h3>
+                    </div>
+                    <div class="quote-display-area" id="motivational-quote-display">
+                        Loading...
+                    </div>
+                </div>
+
+                <!-- Islamic Widget -->
+                <div class="quote-widget-card islamic-widget">
+                    <div class="widget-header">
+                        <h3>Islamic Reflections</h3>
+                    </div>
+                    <div class="quote-display-area" id="islamic-quote-display">
+                        Loading...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals Widget -->
+            <div id="goals-widget" class="goals-widget">
+                <h3>Goals <button id="add-goal-btn" class="add-goal-btn" title="Add New Goal">+</button></h3>
+                <p style="font-style: italic; color: #7F8C8D; margin-bottom: 15px; font-size: 0.9rem;">Goals are mini
+                    personal motivations</p>
+                <div id="goals-list" class="goals-list">
+                    <!-- Goals injected by JS -->
+                </div>
+                <!-- Timetable Widget -->
+                <div id="study-table-widget" class="study-table-widget">
+                    <h3
+                        style="color:var(--color-card-bg); border-bottom: 2px solid #ECF0F1; padding-bottom: 5px; margin-bottom: 15px;">
+                        Timetable Manager</h3>
+                    <p style="font-style: italic; color: #7F8C8D; margin-bottom: 15px; font-size: 0.9rem;">Create, save,
+                        and manage multiple timetables</p>
+
+                    <!-- Timetable Action Buttons -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+                        <button onclick="saveTimetable()" class="btn-primary"
+                            style="padding: 8px 15px; font-size: 0.9rem; background: #27AE60; color: white;">💾 Save
+                            Timetable</button>
+                        <button onclick="createNewTimetable()" class="btn-secondary"
+                            style="padding: 8px 15px; font-size: 0.9rem; background: #3498DB; color: white;">➕ New
+                            Timetable</button>
+                    </div>
+
+                    <!-- Saved Timetables List -->
+                    <div style="background: rgba(0,0,0,0.05); padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+                        <h4 style="color: var(--color-text-dark); font-size: 0.95rem; margin-bottom: 8px;">📋 Saved
+                            Timetables</h4>
+                        <div id="timetable-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="table-controls">
+                        <label>Rows: <input type="number" id="table-rows" value="3" min="1" max="10"
+                                style="width: 50px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;"></label>
+                        <label>Cols: <input type="number" id="table-cols" value="3" min="1" max="10"
+                                style="width: 50px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;"></label>
+                        <button id="generate-table-btn" class="btn-primary"
+                            style="padding: 5px 15px; font-size: 0.9rem;">Update Grid</button>
+                        <button id="merge-cells-btn" class="btn-secondary"
+                            style="padding: 5px 15px; font-size: 0.9rem; background-color:#7F8C8D; color:white;">Merge</button>
+                        <span style="font-size: 0.8rem; color: #7F8C8D;">(Select 2+ cells to merge)</span>
+                    </div>
+                    <div class="table-container">
+                        <table id="dynamic-study-table" class="dynamic-table">
+                            <!-- Table generated by JS -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Task Maker moved to Smart Shelf Tool -->
+            </div>
+        </section>
+
+        <!-- Downtime Section -->
+        <section id="downtime" class="card">
+            <h2 style="color: #000000; font-weight: 800; border-bottom: 2px solid #ECF0F1; padding-bottom: 10px;">
+                Downtime 🌿</h2>
+            <p style="font-weight: bold; font-style: italic; color: #000000; margin-bottom: 20px;">Rest is productive.
+                Re-center your energy.</p>
+
+            <div class="downtime-grid">
+                <!-- Breathing Widget -->
+                <div class="downtime-widget-card" id="breathing-widget">
+                    <h3>Breathing Guide 🌬️</h3>
+                    <div class="breathing-controls">
+                        <button class="breath-btn" data-type="4-7-8">4-7-8</button>
+                        <button class="breath-btn" data-type="box">Box</button>
+                        <button class="breath-btn" data-type="calm">Calm</button>
+                    </div>
+                    <div class="breathing-container">
+                        <div id="breathing-bubble" class="breath-bubble"></div>
+                        <div id="breath-text" class="breath-text">Ready to relax?</div>
+                        <button id="stop-breathing-btn" class="btn-secondary"
+                            style="display: none; margin-top: 20px; background: #E74C3C; color: white; padding: 10px 20px; border-radius: 8px; font-weight: bold;">🛑
+                            Stop Breathing</button>
+                    </div>
+                </div>
+
+                <!-- Mood Check-In Widget -->
+                <div class="downtime-widget-card" id="ai-buddy-widget">
+                    <h3>Mood Check-In 💭</h3>
+                    <p style="font-weight: bold; margin-bottom: 20px;">How are you feeling right now?</p>
+
+                    <div class="mood-selector" id="mood-selector">
+                        <!-- Positive Moods -->
+                        <button class="mood-btn" data-mood="calm" title="Calm">🍃<br><span>Calm</span></button>
+                        <button class="mood-btn" data-mood="happy" title="Happy">😊<br><span>Happy</span></button>
+                        <button class="mood-btn" data-mood="grateful"
+                            title="Grateful">🙏<br><span>Grateful</span></button>
+                        <button class="mood-btn" data-mood="optimistic"
+                            title="Optimistic">✨<br><span>Optimistic</span></button>
+                        <button class="mood-btn" data-mood="confident"
+                            title="Confident">😎<br><span>Confident</span></button>
+                        <button class="mood-btn" data-mood="academic"
+                            title="Academic">🧐<br><span>Academic</span></button>
+                        <button class="mood-btn" data-mood="guru" title="Guru">🧘‍♂️<br><span>Guru</span></button>
+
+                        <!-- Stress/Intense Moods -->
+                        <button class="mood-btn" data-mood="anxious" title="Anxious">😟<br><span>Anxious</span></button>
+                        <button class="mood-btn" data-mood="stressed"
+                            title="Stressed">😰<br><span>Stressed</span></button>
+                        <button class="mood-btn" data-mood="annoyed" title="Annoyed">😒<br><span>Annoyed</span></button>
+                        <button class="mood-btn" data-mood="angry" title="Angry">😤<br><span>Angry</span></button>
+                        <button class="mood-btn" data-mood="burn" title="Burnout">🔥<br><span>Burnout</span></button>
+                    </div>
+
+                    <!-- Mood Explanation Card (Appears after select) -->
+                    <div id="mood-info-card" class="mood-info-modal hidden">
+                        <div class="mood-info-content">
+                            <button id="close-mood-card" class="close-card-btn">&times;</button>
+                            <div id="mood-info-icon" style="font-size: 3rem; margin-bottom: 15px;"></div>
+                            <h4 id="mood-info-title" style="margin-bottom: 10px; font-size: 1.5rem;"></h4>
+                            <p id="mood-info-desc" style="font-size: 1rem; line-height: 1.4; color: #000 !important;">
+                            </p>
+                            <div id="mood-tips-section"
+                                style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.9); border-radius: 10px;">
+                                <h5 id="mood-tips-title" style="color: #8E44AD; margin-bottom: 10px;"></h5>
+                                <ul id="mood-tips-list"
+                                    style="text-align: left; color: #2C3E50; line-height: 1.8; padding-left: 20px;">
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ai-active-animation" class="mood-animation-area"></div>
+                </div>
+
+                <!-- Journal Widget -->
+                <div class="downtime-widget-card" id="journal-widget">
+                    <h3>Personal Journal 📓</h3>
+                    <div class="journal-container">
+                        <div class="journal-book" id="journal-book-cover">
+                            <div class="book-spine"></div>
+                            <div class="book-cover-content">
+                                <h4 style="margin-bottom: 5px;">Journal</h4>
+                                <span style="font-size: 3rem;">📔</span>
+                                <p style="margin-top: 10px; font-weight: bold;">Tap to Open</p>
+                            </div>
+                        </div>
+
+                        <div id="journal-notebook-area" class="notebook-view hidden">
+                            <div class="notebook-header">
+                                <button id="back-to-book" class="notebook-back-btn">Back</button>
+                                <h4>My Thoughts</h4>
+                            </div>
+                            <div class="notebook-paper">
+                                <div class="notebook-entry-top">
+                                    <span id="journal-date-display" class="journal-date"></span>
+                                    <input type="text" id="journal-title-input" placeholder="Entry Title...">
+                                </div>
+                                <textarea id="journal-content-input"
+                                    placeholder="How was your day? What's on your mind?"></textarea>
+                                <button id="save-journal-btn" class="save-journal-btn">Save Entry</button>
+                            </div>
+                            <div id="journal-history" class="journal-history-list">
+                                <!-- Entries will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="smart-shelf" class="card">
+            <h2>Smart Shelf 📚</h2>
+            <div class="tools-grid">
+                <button class="tool-card" onclick="openModal('study-tips-modal')" aria-label="Open Study Tips">
+                    <span style="font-size: 2rem;" aria-hidden="true">💡</span>
+                    <p>Study Tips</p>
+                </button>
+                <button class="tool-card" onclick="openModal('study-materials-modal')"
+                    aria-label="Open Study Materials">
+                    <span style="font-size: 2rem;" aria-hidden="true">📂</span>
+                    <p>Study Materials</p>
+                </button>
+                <button class="tool-card" onclick="openModal('flashcard-maker-modal')"
+                    aria-label="Open Flashcard Maker">
+                    <span style="font-size: 2rem;" aria-hidden="true">🎴</span>
+                    <p>Flashcard Maker</p>
+                </button>
+                <button class="tool-card" onclick="openModal('pomodoro-timer-modal')" aria-label="Open Pomodoro Timer">
+                    <span style="font-size: 2rem;" aria-hidden="true">⏲️</span>
+                    <p>Pomodoro Timer</p>
+                </button>
+                <button class="tool-card" onclick="openModal('task-maker-modal')" aria-label="Open Task Maker">
+                    <span style="font-size: 2rem;" aria-hidden="true">✅</span>
+                    <p>Task Maker</p>
+                </button>
+                <button class="tool-card" onclick="openModal('toys-modal')" aria-label="Open Study Toys">
+                    <span style="font-size: 2rem;" aria-hidden="true">🧸</span>
+                    <p>Toys</p>
+                </button>
+                <button class="tool-card" onclick="openModal('deen-for-me-modal')" aria-label="Open Deen for Me">
+                    <span style="font-size: 2rem;" aria-hidden="true">🕌</span>
+                    <p>Deen for Me</p>
+                </button>
+                <button class="tool-card" onclick="openModal('pathways-modal')" aria-label="Open Pathways">
+                    <span style="font-size: 2rem;" aria-hidden="true">🚀</span>
+                    <p>Pathways</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Shiny Stars -->
+        <section id="shiny-stars" class="card">
+            <h2>Shiny Stars ⭐</h2>
+            <p class="text-center" style="margin-bottom: 20px; font-style: italic; color: #7F8C8D;">Collect all 20
+                legendary badges!</p>
+            <div class="badges-container" id="badges-container">
+                <!-- Badges dynamically injected via JS -->
+            </div>
+        </section>
+
+        <!-- Achievement Celebration Overlay -->
+        <div id="badge-celebration"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 11000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+            <div style="text-align: center; background: white; padding: 40px; border-radius: 30px; border: 5px solid #F1C40F; transform: scale(0); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);"
+                id="celebration-box">
+                <div style="font-size: 5rem; margin-bottom: 20px;" id="celebration-emoji">📢</div>
+                <h2 style="color: #2C3E50; margin-bottom: 10px;">New Badge Unlocked!</h2>
+                <h3 id="celebration-name" style="color: #F39C12; font-size: 1.8rem; margin-bottom: 20px;">Super Star
+                </h3>
+                <p id="celebration-desc" style="color: #7F8C8D; margin-bottom: 30px;">You are doing amazing!</p>
+                <button class="btn-primary" onclick="closeCelebration()"
+                    style="padding: 12px 30px; font-size: 1.1rem; border-radius: 50px;">Woohoo!</button>
+            </div>
+        </div>
+
+        <!-- Your Biggest Buddy Section -->
+        <section id="your-biggest-buddy" class="card">
+            <h2>Your Biggest Buddy 🐰</h2>
+            <div class="text-center">
+                <p>Made with ❤️ by your Study Buddy team!</p>
+                <p>Version 2.0 - "Happy Hops" Update</p>
+                <div class="mt-2">
+                    <button class="btn-primary" onclick="alert('Contact feature coming soon!')">Contact
+                        Developer</button>
+                </div>
+                <div style="font-size: 3rem; margin-top: 20px;">🥕</div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Modals for Smart Shelf -->
+    <div id="study-tips-modal" class="modal">
+        <div class="modal-content" style="max-height: 85vh; overflow-y: auto; padding: 25px;">
+            <span class="close-modal" onclick="closeModal('study-tips-modal')">&times;</span>
+
+            <!-- Modal Header -->
+            <div
+                style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid #ECF0F1; padding-bottom: 15px;">
+                <span style="font-size: 4rem;">💡</span>
+                <h2 style="margin-top: 10px; color: #2C3E50; font-size: 2rem;">The Master Study Vault</h2>
+                <p style="color: #7F8C8D; font-style: italic;">Everything you need to conquer your academic journey.</p>
+            </div>
+
+            <!-- Section 1: General Study Tips -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #2980B9; border-left: 5px solid #2980B9; padding-left: 10px; margin-bottom: 5px;">
+                    Study Tips</h3>
+                <p style="font-style: italic; color: #7F8C8D; margin-bottom: 15px;">"Sharpening the axe before cutting
+                    the tree saves hours of sweat in the forest."</p>
+                <div style="display: grid; gap: 10px;">
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">1. 🍎 **Eat the Frog:** Do the
+                        hardest task first when your energy is highest.</div>
+                    <div
+                        style="background: #f8f9fa; padding: 10px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+                        <span>2. ⏲️ **Pomodoro:** Study for 25 mins, break for 5. Repeat.</span>
+                        <button class="btn-primary" style="padding: 2px 8px; font-size: 0.7rem;"
+                            onclick="closeModal('study-tips-modal'); openModal('pomodoro-timer-modal');">Go to
+                            Timer</button>
+                    </div>
+                    <div
+                        style="background: #f8f9fa; padding: 10px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+                        <span>3. 🗣️ **Feynman Technique:** Teach what you learned to an imaginary 5-year-old.</span>
+                        <button class="btn-primary" style="padding: 2px 8px; font-size: 0.7rem; background: #E67E22;"
+                            onclick="closeModal('study-tips-modal'); openModal('toys-modal');">Go to Toys</button>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">4. 🗺️ **Mind Mapping:**
+                        Visualize connections between concepts.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">5. 🔄 **Spaced Repetition:**
+                        Review at 1 day, 1 week, and 1 month intervals.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">6. ✍️ **Active Recall:** Close
+                        the book and list everything you remember.</div>
+                    <div
+                        style="background: #f8f9fa; padding: 10px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+                        <span>7. 🦆 **Rubber Ducking:** Explain your logic to a rubber duck to find gaps.</span>
+                        <button class="btn-primary" style="padding: 2px 8px; font-size: 0.7rem; background: #E67E22;"
+                            onclick="closeModal('study-tips-modal'); openModal('toys-modal');">Go to Toys</button>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">8. 😴 **Sleep Consolidation:**
+                        Never skip sleep; it’s when symbols turn into memory.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">9. 🎶 **Focus Audio:** Use
+                        lo-fi or brown noise to block out distractions.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">10. 📵 **Phone Jail:** Put your
+                        phone in another room while studying.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">11. 💧 **Hydration Boost:** A
+                        dehydrated brain is a slow brain.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">12. 🥗 **Brain Fuel:** Snack on
+                        nuts, berries, and dark chocolate.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">13. 📍 **Location Swap:**
+                        Change your study environment to boost creativity.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">14. 🕵️ **SQ3R Method:**
+                        Survey, Question, Read, Recite, Review.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">15. 📝 **Cornell Notes:**
+                        Divide pages into cues, notes, and summaries.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">16. 🏃 **Pre-Study Walk:** 10
+                        mins of exercise increases blood flow to the brain.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">17. 🗂️ **Color Coding:** Use
+                        specific colors for definitions, dates, and names.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">18. 🗣️ **Read Aloud:** Hearing
+                        the words helps auditory memory.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">19. 📅 **Batching:** Group
+                        similar tasks together (e.g., all math homework).</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">20. 🧠 **Interleaving:** Mix
+                        different subjects in one study session.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">21. ✨ **Visualization:**
+                        Imagine yourself successfully answering the exam.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">22. 🏁 **The 5-Minute Rule:**
+                        Commit to just 5 mins of work to beat procrastination.</div>
+                </div>
+            </div>
+
+            <!-- Section 2: The Materials -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #E67E22; border-left: 5px solid #E67E22; padding-left: 10px; margin-bottom: 5px;">The
+                    Materials</h3>
+                <p style="font-style: italic; color: #7F8C8D; margin-bottom: 15px;">"A farmer can’t go to the farm
+                    without his implements, you shouldn’t come to school without your materials too."</p>
+                <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; list-style: none; padding: 0;">
+                    <li style="font-size: 0.9rem;">✅ Quality Textbooks</li>
+                    <li style="font-size: 0.9rem;">✅ A4/Legal Notebooks</li>
+                    <li style="font-size: 0.9rem;">✅ Black & Blue Pens</li>
+                    <li style="font-size: 0.9rem;">✅ Sharp HB Pencils</li>
+                    <li style="font-size: 0.9rem;">✅ Precision Eraser</li>
+                    <li style="font-size: 0.9rem;">✅ Multi-color Highlighters</li>
+                    <li style="font-size: 0.9rem;">✅ Scientific Calculator</li>
+                    <li style="font-size: 0.9rem;">✅ 30cm Ruler</li>
+                    <li style="font-size: 0.9rem;">✅ Geometry Set</li>
+                    <li style="font-size: 0.9rem;">✅ Sticky Notes/Post-its</li>
+                    <li style="font-size: 0.9rem;">✅ Index Cards</li>
+                    <li style="font-size: 0.9rem;">✅ Laptop or Tablet</li>
+                    <li style="font-size: 0.9rem;">✅ Noise-Cancelling Buds</li>
+                    <li style="font-size: 0.9rem;">✅ Reliable Web Browser</li>
+                    <li style="font-size: 0.9rem;">✅ Physical Planner</li>
+                    <li style="font-size: 0.9rem;">✅ Whiteboard & Markers</li>
+                    <li style="font-size: 0.9rem;">✅ Expanding File Folder</li>
+                    <li style="font-size: 0.9rem;">✅ Desk Lamp</li>
+                    <li style="font-size: 0.9rem;">✅ Reusable Water Bottle</li>
+                    <li style="font-size: 0.9rem;">✅ Dictionary/Thesaurus</li>
+                    <li style="font-size: 0.9rem;">✅ Stapler & Paperclips</li>
+                </ul>
+            </div>
+
+            <!-- Section 3: Subject-Specific Strategies -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #27AE60; border-left: 5px solid #27AE60; padding-left: 10px; margin-bottom: 5px;">How
+                    to Study Different Subjects</h3>
+                <p style="font-style: italic; color: #7F8C8D; margin-bottom: 15px;">"Every lock has a different key;
+                    every subject has its own unique path to mastery."</p>
+                <div style="display: grid; gap: 15px;">
+                    <div style="background: #E8F8F5; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #16A085;">📐 Mathematics</h4>
+                        <p style="font-size: 0.85rem;">Don't just read; **do problems**. Solve at least 5 different
+                            variations of a formula to truly own it. Understand the 'why' behind the steps.</p>
+                    </div>
+                    <div style="background: #FDF2E9; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #D35400;">📖 English & Literature</h4>
+                        <p style="font-size: 0.85rem;">For English, practice essay structures. For Literature, analyze
+                            themes and memorize key character quotes to use as evidence in arguments.</p>
+                    </div>
+                    <div style="background: #EBF5FB; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #2980B9;">🧬 Biology</h4>
+                        <p style="font-size: 0.85rem;">Use **Labeled Diagrams**. Biology is visual. Draw out the Kreb's
+                            cycle or heart structure yourself—don't just look at it.</p>
+                    </div>
+                    <div style="background: #F4ECF7; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #8E44AD;">🧪 Chemistry</h4>
+                        <p style="font-size: 0.85rem;">Memorize periodic trends and functional groups. Practice
+                            balancing equations until it becomes second nature like breathing.</p>
+                    </div>
+                    <div style="background: #FBEEE6; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #A04000;">⚡ Physics</h4>
+                        <p style="font-size: 0.85rem;">Visualize the forces. Draw Free Body Diagrams for every problem.
+                            Focus on the relationship between units (V=IR, F=ma).</p>
+                    </div>
+                    <div style="background: #FEF9E7; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #9A7D0A;">📈 Economics</h4>
+                        <p style="font-size: 0.85rem;">Understand the **Curves**. Shift diagrams for Supply/Demand and
+                            relate them to real-world news stories from today.</p>
+                    </div>
+                    <div style="background: #EAF2F8; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #1A5276;">💼 Commerce & Accounting</h4>
+                        <p style="font-size: 0.85rem;">For Accounting, master the **T-Accounts**. Always ensure Debits =
+                            Credits. For Commerce, learn the chain of distribution and banking terms.</p>
+                    </div>
+                    <div style="background: #FBFCFC; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #707B7C;">📜 History & Geography</h4>
+                        <p style="font-size: 0.85rem;">For History, create **Vertical Timelines**. For Geography, use
+                            **Case Studies** and draw maps from memory to master spatial awareness.</p>
+                    </div>
+                    <div style="background: #F2F3F4; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #1C2833;">💻 Computer Science</h4>
+                        <p style="font-size: 0.85rem;">**Rubber Duck Debugging**: Explain your code line-by-line to a
+                            toy. Also, write code on paper first to master syntax without an IDE's help.</p>
+                    </div>
+                    <div style="background: #FEF5E7; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #7D6608;">🎨 Art & Music</h4>
+                        <p style="font-size: 0.85rem;">For Art, carry a sketchbook for quick 5-min gestures. For Music,
+                            use **Rhythm Mnemonics** to internalize complex time signatures.</p>
+                    </div>
+                    <div style="background: #EAFAF1; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #1D8348;">🏃 Physical Education</h4>
+                        <p style="font-size: 0.85rem;">Use **Kinesthetic Learning**. Move your body or walk while
+                            memorizing muscle names or sports rules—it links movement to memory.</p>
+                    </div>
+                    <div style="background: #FDF9F9; padding: 15px; border-radius: 10px;">
+                        <h4 style="color: #C0392B;">🌍 Languages</h4>
+                        <p style="font-size: 0.85rem;">**Immersion Method**: Switch your phone's language. Try to think
+                            in the target language for 10 minutes every day.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Nerve Calming Tips -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #C0392B; border-left: 5px solid #C0392B; padding-left: 10px; margin-bottom: 5px;">Calm
+                    During Practicals & Tests</h3>
+                <p style="font-style: italic; color: #7F8C8D; margin-bottom: 15px;">"The mind is like water; when it is
+                    turbulent, it is difficult to see. When it is calm, everything becomes clear."</p>
+                <div style="background: #FDEDEC; padding: 15px; border-radius: 10px;">
+                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                        <li>�️ **Box Breathing:** Inhale 4s, Hold 4s, Exhale 4s, Hold 4s. Repeat 3 times.</li>
+                        <li>🧍 **Power Posing:** Stand tall with hands on hips for 2 mins before you start.</li>
+                        <li>🏺 **Grounding:** Name 5 things you see, 4 you feel, 3 you hear.</li>
+                        <li>🧘 **Detach:** You are not your grades. You are simply showing what you know right now.</li>
+                        <li>💧 **Sip Water:** A cool sip can reset your heart rate and buy you 5 seconds to think.</li>
+                        <li>🚶 **Arrive Early:** Familiarize yourself with the lab or room to feel 'at home'.</li>
+                        <li>🗣️ **Positive Self-Talk:** Say "I am excited" instead of "I am nervous"—the body feels the
+                            same but your mind reacts better.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="study-materials-modal" class="modal">
+        <div class="modal-content" style="max-height: 85vh; overflow-y: auto; padding: 25px;">
+            <span class="close-modal" onclick="closeModal('study-materials-modal')">&times;</span>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <span style="font-size: 3rem;">📂</span>
+                <h2 style="margin-top: 10px; color: #2C3E50;">Study Materials Hub</h2>
+                <p style="color: #7F8C8D;">Explore high-quality resources to boost your learning.</p>
+            </div>
+
+            <!-- Primary Action: Flashcards -->
+            <div style="margin-bottom: 30px;">
+                <button class="btn-primary"
+                    onclick="closeModal('study-materials-modal'); openModal('flashcard-maker-modal');"
+                    style="width: 100%; padding: 15px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    🎴 My Flashcards
+                </button>
+            </div>
+
+            <!-- Core Learning Links -->
+            <div style="margin-bottom: 30px;">
+                <h3
+                    style="font-size: 1.1rem; color: #2980B9; margin-bottom: 15px; border-left: 5px solid #2980B9; padding-left: 10px;">
+                    Core Learning Platforms</h3>
+                <div style="display: grid; gap: 10px;">
+                    <a href="https://www.khanacademy.org/" target="_blank"
+                        style="text-decoration: none; display: flex; align-items: center; gap: 15px; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid #ECF0F1; color: #2C3E50; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <span style="font-size: 2rem;">🎓</span>
+                        <div style="flex: 1;">
+                            <strong style="font-size: 1rem;">Khan Academy</strong><br>
+                            <small style="color: #7F8C8D;">Personalized learning for all ages.</small>
+                        </div>
+                    </a>
+                    <a href="https://phet.colorado.edu/" target="_blank"
+                        style="text-decoration: none; display: flex; align-items: center; gap: 15px; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid #ECF0F1; color: #2C3E50; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <span style="font-size: 2rem;">🔬</span>
+                        <div style="flex: 1;">
+                            <strong style="font-size: 1rem;">PhET Simulations</strong><br>
+                            <small style="color: #7F8C8D;">Interactive <i>Physics study</i> & science sims.</small>
+                        </div>
+                    </a>
+                    <a href="https://myschool.ng/" target="_blank"
+                        style="text-decoration: none; display: flex; align-items: center; gap: 15px; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid #ECF0F1; color: #2C3E50; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <span style="font-size: 2rem;">🏫</span>
+                        <div style="flex: 1;">
+                            <strong style="font-size: 1rem;">MySchool.ng</strong><br>
+                            <small style="color: #7F8C8D;">Nigerian exams, news & study resources.</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video Resources -->
+            <div>
+                <h3
+                    style="font-size: 1.1rem; color: #C0392B; margin-bottom: 15px; border-left: 5px solid #C0392B; padding-left: 10px;">
+                    Educational Channels</h3>
+                <div style="display: grid; gap: 10px;">
+                    <a href="https://www.youtube.com/teded" target="_blank"
+                        style="text-decoration: none; display: flex; align-items: center; gap: 15px; background: #FFF5F5; padding: 15px; border-radius: 12px; border: 1px solid #FADBD8; color: #2C3E50; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <span style="font-size: 2rem;">📺</span>
+                        <div style="flex: 1;">
+                            <strong style="font-size: 1rem;">TED-Ed</strong><br>
+                            <small style="color: #7F8C8D;">Animated lessons that spark curiosity.</small>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/Peekaboo" target="_blank"
+                        style="text-decoration: none; display: flex; align-items: center; gap: 15px; background: #FFF5F5; padding: 15px; border-radius: 12px; border: 1px solid #FADBD8; color: #2C3E50; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <span style="font-size: 2rem;">🧒</span>
+                        <div style="flex: 1;">
+                            <strong style="font-size: 1rem;">Peekaboo Kidz</strong><br>
+                            <small style="color: #7F8C8D;">"Dr. Binocs" - Fun science for everyone.</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="flashcard-maker-modal" class="modal">
+        <div class="modal-content" style="max-height: 85vh; overflow-y: auto;">
+            <span class="close-modal" onclick="closeModal('flashcard-maker-modal')">&times;</span>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <span style="font-size: 3rem;">🎴</span>
+                <h2 style="margin-top: 10px; color: #2C3E50;">Flashcard Maker</h2>
+                <p style="color: #7F8C8D;">Create, save, and master your knowledge.</p>
+            </div>
+
+            <div class="card" style="background: white; border: 1px solid #ECF0F1; padding: 15px; margin-bottom: 20px;">
+                <input type="text" id="fc-front" placeholder="Front Side (Question/Term)..."
+                    style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #BDC3C7; border-radius: 5px; color: #2C3E50;">
+                <textarea id="fc-back" placeholder="Back Side (Answer/Definition)..."
+                    style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #BDC3C7; border-radius: 5px; height: 80px; color: #2C3E50;"></textarea>
+                <button id="save-fc-btn" class="btn-primary" style="width: 100%; padding: 10px;"
+                    onclick="addFlashcard()">Save Flashcard</button>
+            </div>
+
+            <div id="flashcards-list" style="display: grid; gap: 15px;">
+                <!-- Flashcards injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <div id="pomodoro-timer-modal" class="modal">
+        <div class="modal-content" style="text-align: center; padding: 30px;">
+            <span class="close-modal" onclick="closeModal('pomodoro-timer-modal')">&times;</span>
+            <div id="pomo-theme-header" style="margin-bottom: 20px;">
+                <span id="pomo-icon" style="font-size: 4rem;">⏲️</span>
+                <h2 id="pomo-mode-title" style="margin-top: 10px; color: var(--color-card-bg);">Study Session</h2>
+            </div>
+
+            <div style="font-size: 5rem; font-weight: 800; color: #2C3E50; margin: 20px 0; font-family: monospace;"
+                id="pomo-time-display">
+                25:00
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 25px;">
+                <button id="pomo-start-btn" class="btn-primary" style="padding: 12px 30px; font-size: 1.1rem;"
+                    onclick="togglePomoTimer()">Start</button>
+                <button id="pomo-reset-btn" class="btn-secondary" style="padding: 12px 30px; font-size: 1.1rem;"
+                    onclick="resetPomoTimer()">Reset</button>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 10px;">
+                <button class="btn-secondary pomo-mode-btn active" onclick="setPomoMode('study')" id="btn-mode-study"
+                    style="padding: 5px 15px; font-size: 0.8rem;">Study (25m)</button>
+                <button class="btn-secondary pomo-mode-btn" onclick="setPomoMode('break')" id="btn-mode-break"
+                    style="padding: 5px 15px; font-size: 0.8rem;">Break (5m)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deen-for-me-modal" class="modal">
+        <div class="modal-content" style="max-height: 85vh; overflow-y: auto; padding: 25px;">
+            <span class="close-modal" onclick="closeModal('deen-for-me-modal')">&times;</span>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <span style="font-size: 4rem;">🕌</span>
+                <h2 style="margin-top: 10px; color: #2C3E50;">Deen for Me</h2>
+                <p style="color: #7F8C8D; font-style: italic;">"Indeed, in the remembrance of Allah do hearts find
+                    rest." (13:28)</p>
+            </div>
+
+            <!-- Surahs Section -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #27AE60; border-left: 5px solid #27AE60; padding-left: 10px; margin-bottom: 15px;">20
+                    Powerful Surahs</h3>
+                <p style="font-size: 0.9rem; color: #7F8C8D; margin-bottom: 15px; font-style: italic;">For Guidance,
+                    Ease, Success, and Barakah.</p>
+                <div style="display: grid; gap: 12px;">
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>1. Surah Al-Fatiha:</strong> The "Opening". Use for general guidance and success in all
+                        beginnings.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>2. Baqarah (Last 2 Verses):</strong> Sufficiency and protection for the night.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>3. Aal-Imran (Ending):</strong> For reflection, spiritual strength, and intellectual
+                        depth.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>4. Surah An-Nahl:</strong> Known as the Surah of Blessings; great for Barakah in
+                        resources.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>5. Surah Al-Kahf:</strong> Illumination of light and protection from trials.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>6. Surah Maryam:</strong> Recite when seeking ease in impossible situations or miracles.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>7. Surah Taha:</strong> For ease in tasks and gaining confidence/clarity in speech.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>8. Surah Al-Anbiya:</strong> For prayers to be answered swiftly (The Yunus/Zakariya
+                        secret).
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>9. Surah Al-Hajj:</strong> For success in spiritual journeys and major life transitions.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>10. Surah Al-Mu'minun:</strong> For achieving total success (Falah) in character and
+                        life.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>11. Surah An-Nur:</strong> For guidance and bringing light into one's
+                        heart/surroundings.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>12. Surah Al-Furqan:</strong> For wisdom in distinguishing truth from falsehood.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>13. Surah Yasin:</strong> The heart of Quran; for ease and fulfillment of needs.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>14. Surah Al-Waqi'ah:</strong> Protection from poverty and bringing Barakah to wealth.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>15. Surah Al-Mulk:</strong> Protection in the grave and intercession for success.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>16. Surah Ash-Sharh:</strong> For relief from burden/anxiety and "expansion of the
+                        heart".
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>17. Surah Ad-Duha:</strong> For hope and relief when feeling lost or abandoned.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>18. Surah Al-Qadr:</strong> Seeking Barakah in time and excellence in actions.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>19. Surah Al-Ikhlas:</strong> Purity of faith; equivalent to 1/3rd of Quran's rewards.
+                    </div>
+                    <div
+                        style="background: #F4FAF7; padding: 12px; border-radius: 10px; border-left: 3px solid #27AE60;">
+                        <strong>20. Al-Falaq & An-Nas:</strong> Protection from harm and "envy" during success.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duas Section -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #2980B9; border-left: 5px solid #2980B9; padding-left: 10px; margin-bottom: 15px;">20
+                    Essential Duas & Azkars</h3>
+                <p style="font-size: 0.9rem; color: #7F8C8D; margin-bottom: 15px; font-style: italic;">Keys to Unlocking
+                    Guidance and Barakah.</p>
+                <div style="display: grid; gap: 12px;">
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>1. Rabbana Atina:</strong> <i>"Rabbana atina fid-dunya hasanatan wa fil-akhirati
+                            hasanatan wa qina 'adhaban-nar."</i><br>
+                        <small>Our Lord, give us in this world good and in the Hereafter good and protect us from the
+                            Fire.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> The ultimate prayer
+                            for total success and balance in both this life and the next.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>2. Rabbi Ishrah Li Sadri:</strong> <i>"Rabbi-shrah li sadri, wa yassir li amri, wah-lul
+                            'uqdatan min lisani, yafqahu qawli."</i><br>
+                        <small>My Lord, expand for me my breast, ease for me my task, and untie the knot from my
+                            tongue.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Essential for
+                            students to gain clarity, confidence, and ease during exams or presentations.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>3. Hasbunallahu Wa Ni'mal Wakeel:</strong> <i>"Hasbunallahu wa ni'mal wakeel."</i><br>
+                        <small>Allah is sufficient for us, and He is the best Disposer of affairs.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Provides immense
+                            psychological strength and trust when facing difficult or overwhelming situations.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>4. La ilaha illa anta:</strong> <i>"La ilaha illa anta subhanaka inni kuntu
+                            minaz-zalimin."</i><br>
+                        <small>There is no deity except You; exalted are You. Indeed, I have been of the
+                            wrongdoers.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Known as the 'Dua of
+                            Prophet Yunus'; it is a powerful reliever of distress and sorrow.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>5. Rabbi Zidni 'Ilma:</strong> <i>"Rabbi zidni 'ilma."</i><br>
+                        <small>My Lord, increase me in knowledge.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Directly asks for
+                            divine expansion of your intellect and understanding.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>6. Subhanullahi Wa Bihamdihi:</strong> <i>"Subhanullahi wa bihamdihi."</i><br>
+                        <small>Exalted is Allah and praised is He.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Reciting 100x erases
+                            sins and brings massive blessings (Barakah) into your day.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>7. Frequent Istighfar:</strong> <i>"Astaghfirullah."</i><br>
+                        <small>I seek forgiveness from Allah.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> The master key for
+                            opening the doors of sustenance (Rizq) and removing life's obstacles.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>8. Allahumma Barik Lana:</strong> <i>"Allahumma barik lana fiha."</i><br>
+                        <small>O Allah, bless us in it.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Actively invites
+                            divine blessings into your studies, food, and family.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>9. Ayatul Kursi:</strong> <i>"Allahu la ilaha illa Huwal Hayyul Qayyum..."</i><br>
+                        <small>Allah! There is no god but He, the Living, the Sustainer...</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Provides total
+                            protection from harm and elevates one's spiritual station.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>10. Dua for Huda (Guidance):</strong> <i>"Allahumma inni as-aluka al-huda wat-tuqa
+                            wal-'afafa wal-ghina."</i><br>
+                        <small>O Allah, I ask You for guidance, piety, chastity and self-sufficiency.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> A comprehensive
+                            prayer for moral and financial success.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>11. La Hawla wala Quwwata:</strong> <i>"La hawla wa la quwwata illa billah."</i><br>
+                        <small>There is no power nor strength except with Allah.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> A 'treasure from
+                            Paradise' that grants strength when you feel weak or tired.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>12. Allahumma La Sahla:</strong> <i>"Allahumma la sahla illa ma ja'altahu sahla, wa anta
+                            taj'alul hazna idha shi'ta sahla."</i><br>
+                        <small>O Allah, nothing is easy except what You make easy...</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> The perfect prayer
+                            for when an exam or difficult task feels impossible.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>13. Sayyidul Istighfar:</strong> <i>"Allahumma anta Rabbi la ilaha illa anta..."</i><br>
+                        <small>O Allah, You are my Lord; there is no god but You...</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> The best way to seek
+                            forgiveness; guarantees entry to Jannah if recited with sincerity.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>14. Salawat on the Prophet:</strong> <i>"Allahumma salli 'ala Muhammadin wa 'ala ali
+                            Muhammad."</i><br>
+                        <small>O Allah, send blessings upon Muhammad and the family of Muhammad.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Removes worldly and
+                            spiritual worries and brings one closer to the Prophet (PBUH).</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>15. Dua for Time (Barakah):</strong> <i>"Allahumma barik li fi waqti."</i><br>
+                        <small>O Allah, bless me in my time.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Essential for busy
+                            students to get more done in less time.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>16. Istikhara Dua:</strong> <i>"Allahumma inni astakhiruka bi'ilmika, wa astaqdiruka
+                            biqudratika..."</i><br>
+                        <small>O Allah, I seek Your guidance by Your knowledge...</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> For making the
+                            perfect choice when at a crossroads in life or studies.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>17. Dua for Anxiety:</strong> <i>"Allahumma inni a'udhu bika minal-hammi wal-hazan,
+                            wal-'ajzi wal-kasal..."</i><br>
+                        <small>O Allah, I seek refuge in You from grief and sadness...</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Relief from chronic
+                            worry, lethargy, and the pressure of debt or expectations.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>18. Ya Muqallib al-Qulub:</strong> <i>"Ya Muqallibal-qulub, thabbit qalbi 'ala
+                            dinik."</i><br>
+                        <small>O Turner of hearts, keep my heart firm on Your religion.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Maintains emotional
+                            and spiritual stability during times of change.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>19. Dua for General Khayr:</strong> <i>"Rabbi inni lima anzalta ilayya min khayrin
+                            faqir."</i><br>
+                        <small>My Lord, indeed I am in need of whatever good You would send down to me.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> Known as the 'Dua of
+                            Musa'; attracts divine goodness and opportunities.</span>
+                    </div>
+                    <div
+                        style="background: #F1F7FC; padding: 12px; border-radius: 10px; border-left: 3px solid #2980B9;">
+                        <strong>20. Rabbi Inni Massani:</strong> <i>"Rabbi inni massani-yadurru wa anta
+                            arhamur-rahimin."</i><br>
+                        <small>Indeed, adversity has touched me, and You are the most merciful.</small><br>
+                        <span style="font-size: 0.8rem; color: #34495e;"><strong>Benefit:</strong> For spiritual healing
+                            and the restoration of one's energy and health.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="task-maker-modal" class="modal">
+        <div class="modal-content" style="max-height: 85vh; overflow-y: auto;">
+            <span class="close-modal" onclick="closeModal('task-maker-modal')">&times;</span>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <span style="font-size: 3rem;">✅</span>
+                <h2>Task Maker Tool</h2>
+                <p style="color: #7f8c8d; font-style: italic;">Plan your day and crush your academic goals!</p>
+            </div>
+
+            <div class="card task-maker-widget"
+                style="background: #f8f9fa; border: 1px solid #eee; margin-bottom: 20px;">
+                <div class="task-input-container">
+                    <div class="task-datetime-group">
+                        <input type="date" id="task-date-input" class="task-time-input">
+                        <input type="time" id="task-time-input" class="task-time-input">
+                    </div>
+                    <div class="chat-input-area" style="margin-bottom: 10px;">
+                        <input type="text" id="new-task-input" placeholder="What's your next goal?">
+                        <button id="add-task-btn" class="btn-primary">+</button>
+                    </div>
+                </div>
+
+                <div class="todo-list" id="todo-list" style="max-height: 250px; overflow-y: auto;">
+                    <!-- Tasks injected via JS -->
+                </div>
+            </div>
+
+            <div class="mt-2" style="text-align: center;">
+                <button class="btn-primary mt-2" style="width: 100%; padding: 12px;"
+                    onclick="closeModal('task-maker-modal'); document.querySelector('[data-target=\'home-quotes\']').click();">
+                    Go to Dashboard Plan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pathways-modal" class="modal">
+        <div class="modal-content" style="max-height: 85vh; overflow-y: auto; padding: 25px;">
+            <span class="close-modal" onclick="closeModal('pathways-modal')">&times;</span>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <span style="font-size: 3rem;">🚀</span>
+                <h2 style="margin-top: 10px; color: #2C3E50;">Future Pathways</h2>
+                <p style="color: #7F8C8D;">Discover your career path and requirements.</p>
+            </div>
+
+            <div class="tools-grid" style="margin-bottom: 30px;">
+                <button class="tool-card" onclick="showPathway('science')" aria-label="View Science Pathways">
+                    <span style="font-size: 2rem;" aria-hidden="true">🔬</span>
+                    <p style="font-weight: bold;">Science</p>
+                </button>
+                <button class="tool-card" onclick="showPathway('art')" aria-label="View Art Pathways">
+                    <span style="font-size: 2rem;" aria-hidden="true">🎨</span>
+                    <p style="font-weight: bold;">Art</p>
+                </button>
+                <button class="tool-card" onclick="showPathway('commerce')" aria-label="View Commerce Pathways">
+                    <span style="font-size: 2rem;" aria-hidden="true">💰</span>
+                    <p style="font-weight: bold;">Commerce</p>
+                </button>
+                <button class="tool-card" onclick="showPathway('universities')" aria-label="View Universities">
+                    <span style="font-size: 2rem;" aria-hidden="true">🏛️</span>
+                    <p style="font-weight: bold;">Universities</p>
+                </button>
+            </div>
+
+            <div id="pathway-details"
+                style="background: #f8f9fa; padding: 20px; border-radius: 15px; display: none; border: 1px dashed #BDC3C7;">
+                <!-- Detailed content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toys Modal -->
+    <div id="toys-modal" class="modal">
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto; padding: 30px;">
+            <span class="close-modal" onclick="closeModal('toys-modal')">&times;</span>
+
+            <!-- Modal Header -->
+            <div
+                style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid #ECF0F1; padding-bottom: 15px;">
+                <span style="font-size: 4rem;">🧸</span>
+                <h2 style="margin-top: 10px; color: #2C3E50; font-size: 2rem;">Study Toys</h2>
+                <p style="color: #7F8C8D; font-style: italic;">Choose a friend to help you explain concepts!</p>
+            </div>
+
+            <!-- Animal Selection -->
+            <div style="margin-bottom: 30px;">
+                <h3 style="color: #E67E22; border-left: 5px solid #E67E22; padding-left: 10px; margin-bottom: 15px;">
+                    Choose Your Study Buddy
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                    <button class="toy-animal-btn" data-animal="duck"
+                        style="padding: 20px; background: #FFF3CD; border: 3px solid #FFC107; border-radius: 15px; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3rem;">🦆</div>
+                        <div style="font-weight: bold; margin-top: 8px;">Rubber Duck</div>
+                    </button>
+                    <button class="toy-animal-btn" data-animal="cat"
+                        style="padding: 20px; background: #E8F5E9; border: 3px solid #4CAF50; border-radius: 15px; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3rem;">🐱</div>
+                        <div style="font-weight: bold; margin-top: 8px;">Cat</div>
+                    </button>
+                    <button class="toy-animal-btn" data-animal="dog"
+                        style="padding: 20px; background: #FFF3E0; border: 3px solid #FF9800; border-radius: 15px; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3rem;">🐶</div>
+                        <div style="font-weight: bold; margin-top: 8px;">Dog</div>
+                    </button>
+                    <button class="toy-animal-btn" data-animal="bunny"
+                        style="padding: 20px; background: #FCE4EC; border: 3px solid #E91E63; border-radius: 15px; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3rem;">🐰</div>
+                        <div style="font-weight: bold; margin-top: 8px;">Bunny</div>
+                    </button>
+                    <button class="toy-animal-btn" data-animal="bear"
+                        style="padding: 20px; background: #EFEBE9; border: 3px solid #795548; border-radius: 15px; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3rem;">🐻</div>
+                        <div style="font-weight: bold; margin-top: 8px;">Bear</div>
+                    </button>
+                    <button class="toy-animal-btn" data-animal="owl"
+                        style="padding: 20px; background: #E1F5FE; border: 3px solid #03A9F4; border-radius: 15px; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3rem;">🦉</div>
+                        <div style="font-weight: bold; margin-top: 8px;">Owl</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customization Options -->
+            <div id="toy-customization" style="display: none; margin-bottom: 30px;">
+                <h3 style="color: #9C27B0; border-left: 5px solid #9C27B0; padding-left: 10px; margin-bottom: 15px;">
+                    Customize Your Friend
+                </h3>
+                <div style="background: #F5F5F5; padding: 20px; border-radius: 15px;">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-weight: bold; margin-bottom: 8px; color: #2C3E50;">
+                            📏 Size:
+                        </label>
+                        <input type="range" id="toy-size-slider" min="100" max="300" value="200" style="width: 100%;">
+                        <div style="text-align: center; color: #000000; margin-top: 5px;">
+                            <span id="toy-size-display">200</span>px
+                        </div>
+                    </div>
+
+                    <button id="activate-toy-btn" class="btn-primary"
+                        style="width: 100%; padding: 15px; font-size: 1.2rem; background: #27AE60; margin-top: 10px;">
+                        🚀 Activate Study Buddy!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Toy Display -->
+            <div id="active-toy-display" style="display: none;">
+                <div
+                    style="text-align: center; padding: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; color: white; margin-bottom: 20px;">
+                    <div id="toy-character"
+                        style="font-size: 200px; margin-bottom: 20px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));">
+                        🦆</div>
+                    <div id="toy-greeting"
+                        style="font-size: 1.3rem; font-weight: bold; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                        Hello! I've been waiting for you!
+                    </div>
+                </div>
+
+                <div style="background: #FFF9C4; padding: 20px; border-radius: 15px; border-left: 5px solid #FBC02D;">
+                    <h4 style="color: #F57C00; margin-bottom: 10px;">💡 How to Use Your Study Buddy:</h4>
+                    <ul style="color: #5D4037; line-height: 1.8;">
+                        <li><strong>Feynman Technique:</strong> Explain the concept to your buddy as if they're 5 years
+                            old</li>
+                        <li><strong>Rubber Ducking:</strong> Talk through your problem step-by-step out loud</li>
+                        <li><strong>Active Learning:</strong> Teaching helps you identify gaps in your understanding
+                        </li>
+                        <li><strong>Memory Boost:</strong> Verbalizing concepts strengthens neural pathways</li>
+                    </ul>
+                </div>
+
+                <button onclick="resetToy()" class="btn-secondary"
+                    style="width: 100%; padding: 12px; margin-top: 20px; background: #E74C3C; color: white;">
+                    🔄 Choose Different Buddy
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Animation Overlay -->
+    <div id="logout-overlay" class="logout-overlay">
+        <div class="book-wrapper">
+            <div class="book-css">
+                <div class="book-page page-init-left"></div>
+                <div class="book-page page-init-right"></div>
+                <div class="book-page page-closing"></div>
+            </div>
+        </div>
+        <div id="logout-text" class="logout-text">Great work today</div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="toys-logic.js"></script>
+</body>
+
+</html>

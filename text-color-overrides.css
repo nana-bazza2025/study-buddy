@@ -1,0 +1,41 @@
+/* =================================
+   GLOBAL TEXT COLOR OVERRIDES
+   (Changing grey text to black for better clarity)
+   Excluding welcome.html
+   ================================= */
+
+/* Target all grey text colors - excluding body with .unisex-view class (welcome/profile pages) */
+body:not(.unisex-view) p[style*="color: #7F8C8D"],
+body:not(.unisex-view) span[style*="color: #7F8C8D"],
+body:not(.unisex-view) div[style*="color: #7F8C8D"],
+body:not(.unisex-view) small[style*="color: #7F8C8D"] {
+    color: #2C3E50 !important;
+    /* Dark text color */
+}
+
+/* Update inline italic text to black */
+body:not(.unisex-view) p[style*="font-style: italic"][style*="color: #7F8C8D"] {
+    color: #2C3E50 !important;
+}
+
+/* Dropdown header should use theme colors */
+.dropdown-header {
+    background-color: var(--color-card-bg) !important;
+}
+
+/* Theme-specific dropdown header colors */
+body.theme-boy .dropdown-header {
+    background-color: #3498DB !important;
+    /* Boy theme blue */
+}
+
+body.theme-girl .dropdown-header {
+    background-color: var(--color-pink-primary) !important;
+    /* Girl theme pink */
+}
+
+/* Default unisex theme for dropdown */
+body:not(.theme-boy):not(.theme-girl) .dropdown-header {
+    background-color: var(--color-unisex-primary) !important;
+    /* Purple */
+}
