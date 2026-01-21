@@ -54,9 +54,9 @@
             <button id="close-menu-btn" class="close-btn">&times;</button>
             <ul>
                 <li><a href="#" data-target="about-app" class="nav-link">About the App</a></li>
-                <li><a href="#" data-target="home-quotes" class="nav-link active">Home</a></li>
-                <li><a href="#" data-target="downtime" class="nav-link">Downtime</a></li>
+                <li><a href="#" data-target="home-quotes" class="nav-link active">Bulletin Board</a></li>
                 <li><a href="#" data-target="smart-shelf" class="nav-link">Smart Shelf</a></li>
+                <li><a href="#" data-target="downtime" class="nav-link">Wellerness</a></li>
                 <li><a href="#" data-target="shiny-stars" class="nav-link">Shiny Stars</a></li>
                 <li><a href="#" data-target="your-biggest-buddy" class="nav-link">Your Biggest Buddy</a></li>
             </ul>
@@ -71,18 +71,51 @@
         <!-- About the App Section -->
         <section id="about-app" class="card">
             <h2>About the App 📱</h2>
-            <div class="text-center">
-                <p>Study Buddy is your interactive AI-powered productivity companion, designed to make learning
-                    engaging, organized, and emotionally supportive.</p>
-                <div style="font-size: 3rem; margin-top: 20px;">📖</div>
+            <div class="text-left" style="line-height: 1.6;">
+                <p style="text-align: center; font-size: 1.1rem; margin-bottom: 20px;">Study Buddy is your interactive
+                    AI-powered productivity companion, designed to make learning engaging, organized, and emotionally
+                    supportive.</p>
+
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                    <strong>📋 Bulletin Board:</strong> Your daily command center. See your active tasks and
+                    motivational quotes to keep you going.
+                </div>
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                    <strong>📚 Smart Shelf:</strong> A toolkit for success! Access Study Tips, Pomodoro Timers,
+                    Flashcard Makers, and more.
+                </div>
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                    <strong>🌿 Wellerness:</strong> Your mental health corner. Practice breathing, check your mood, and
+                    write in your personal journal.
+                </div>
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                    <strong>⭐ Shiny Stars:</strong> Earn badges for your hard work! Can you collect all 20 legendary
+                    achievements?
+                </div>
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                    <strong>🐰 Study Buddy:</strong> Your biggest supporter. We're here to help you reach your full
+                    potential!
+                </div>
+
+                <div style="font-size: 3rem; text-align: center; margin-top: 20px;">📖</div>
             </div>
         </section>
 
         <!-- Main Home Content: Quotes Widgets -->
         <section id="home-quotes" class="content-section active-section">
-            <div id="reminder-widget" class="reminder-widget">
-                <h3 style="color: #2C3E50;">🔔 Upcoming Reminders</h3>
-                <div id="reminder-list" class="reminder-list"></div>
+            <div id="reminder-widget" class="reminder-widget"
+                style="background: #FFFFFF; border-left: 10px solid var(--color-card-bg); color: #2C3E50; border-radius: var(--radius-md); margin-bottom: 30px;">
+                <h3 style="color: #2C3E50; margin-bottom: 15px;">📌 Bulletin Board Tasks</h3>
+                <div id="bulletin-task-list" style="display: grid; gap: 10px;">
+                    <!-- Active tasks from Task Maker show here -->
+                    <p style="color: #7F8C8D; font-style: italic;">No active tasks. Use the Task Maker to stay
+                        organized! ✨</p>
+                </div>
             </div>
 
             <div class="quotes-grid">
@@ -167,7 +200,7 @@
         <!-- Downtime Section -->
         <section id="downtime" class="card">
             <h2 style="color: #000000; font-weight: 800; border-bottom: 2px solid #ECF0F1; padding-bottom: 10px;">
-                Downtime 🌿</h2>
+                Wellerness 🌿</h2>
             <p style="font-weight: bold; font-style: italic; color: #000000; margin-bottom: 20px;">Rest is productive.
                 Re-center your energy.</p>
 
@@ -222,12 +255,15 @@
                         <div class="mood-info-content">
                             <button id="close-mood-card" class="close-card-btn">&times;</button>
                             <div id="mood-info-icon" style="font-size: 3rem; margin-bottom: 15px;"></div>
-                            <h4 id="mood-info-title" style="margin-bottom: 10px; font-size: 1.5rem;"></h4>
-                            <p id="mood-info-desc" style="font-size: 1rem; line-height: 1.4; color: #000 !important;">
+                            <h4 id="mood-info-title"
+                                style="margin-bottom: 10px; font-size: 1.5rem; color: #2C3E50; font-weight: 800;"></h4>
+                            <p id="mood-info-desc"
+                                style="font-size: 1rem; line-height: 1.4; color: #2C3E50 !important; font-weight: 500;">
                             </p>
                             <div id="mood-tips-section"
                                 style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.9); border-radius: 10px;">
-                                <h5 id="mood-tips-title" style="color: #8E44AD; margin-bottom: 10px;"></h5>
+                                <h5 id="mood-tips-title"
+                                    style="color: var(--color-card-bg); margin-bottom: 10px; font-weight: 800;"></h5>
                                 <ul id="mood-tips-list"
                                     style="text-align: left; color: #2C3E50; line-height: 1.8; padding-left: 20px;">
                                 </ul>
@@ -254,7 +290,7 @@
                         <div id="journal-notebook-area" class="notebook-view hidden">
                             <div class="notebook-header">
                                 <button id="back-to-book" class="notebook-back-btn">Back</button>
-                                <h4>My Thoughts</h4>
+                                <h4 style="color: #2C3E50; font-weight: 800;">My Thoughts</h4>
                             </div>
                             <div class="notebook-paper">
                                 <div class="notebook-entry-top">
@@ -328,7 +364,7 @@
         <!-- Achievement Celebration Overlay -->
         <div id="badge-celebration"
             style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 11000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
-            <div style="text-align: center; background: white; padding: 40px; border-radius: 30px; border: 5px solid #F1C40F; transform: scale(0); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);"
+            <div style="text-align: center; background: white; padding: 40px; border-radius: 30px; border: 5px solid #95A5A6; transform: scale(0); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);"
                 id="celebration-box">
                 <div style="font-size: 5rem; margin-bottom: 20px;" id="celebration-emoji">📢</div>
                 <h2 style="color: #2C3E50; margin-bottom: 10px;">New Badge Unlocked!</h2>
@@ -342,15 +378,17 @@
 
         <!-- Your Biggest Buddy Section -->
         <section id="your-biggest-buddy" class="card">
-            <h2>Your Biggest Buddy 🐰</h2>
+            <h2>Your Biggest Buddy</h2>
             <div class="text-center">
-                <p>Made with ❤️ by your Study Buddy team!</p>
-                <p>Version 2.0 - "Happy Hops" Update</p>
-                <div class="mt-2">
-                    <button class="btn-primary" onclick="alert('Contact feature coming soon!')">Contact
-                        Developer</button>
+                <p style="font-size: 1.1rem; line-height: 1.6; color: #FFFFFF; font-weight: 600; margin-bottom: 20px;">
+                    Afeefa Sule Yusuf as a student of great heights academy(GHA) was able to make a dream a reality,
+                    enjoy studying with study buddy and remember small walks make big steps</p>
+
+                <div class="mt-2" style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+                    <strong style="display: block; margin-bottom: 10px; color: #FFFFFF;">Contact Developer</strong>
+                    <a href="mailto:afeefaysusf@gmail.com" class="btn-primary"
+                        style="text-decoration: none; display: inline-block; padding: 10px 20px;">afeefaysusf@gmail.com</a>
                 </div>
-                <div style="font-size: 3rem; margin-top: 20px;">🥕</div>
             </div>
         </section>
 
@@ -433,6 +471,10 @@
                         Imagine yourself successfully answering the exam.</div>
                     <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">22. 🏁 **The 5-Minute Rule:**
                         Commit to just 5 mins of work to beat procrastination.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">23. 🎯 **Deep Focus:**
+                        Eliminate all multitasking; focus on one single task for 25 mins.</div>
+                    <div style="background: #f8f9fa; padding: 10px; border-radius: 8px;">24. 🚫 **Shun Distractions:**
+                        Turn off notifications and use website blockers while studying.</div>
                 </div>
             </div>
 
@@ -1153,6 +1195,23 @@
             </div>
         </div>
         <div id="logout-text" class="logout-text">Great work today</div>
+    </div>
+
+    <!-- PWA Install Modal -->
+    <div id="pwa-install-modal" class="modal">
+        <div class="modal-content" style="text-align: center; padding: 30px;">
+            <div style="font-size: 4rem; margin-bottom: 20px;">📱</div>
+            <h2 style="color: #2C3E50; margin-bottom: 10px;">Add Study Buddy to Desktop?</h2>
+            <p style="color: #7F8C8D; margin-bottom: 30px;">Install the app on your gadget for quick access and a better
+                study experience! ✨</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="pwa-decline-btn" class="btn-secondary"
+                    style="padding: 12px 25px; border-radius: 50px; background: #BDC3C7; color: white;">Maybe
+                    Later</button>
+                <button id="pwa-accept-btn" class="btn-primary" style="padding: 12px 25px; border-radius: 50px;">Install
+                    Now</button>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>

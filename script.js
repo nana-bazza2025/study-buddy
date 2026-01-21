@@ -273,20 +273,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function renderTasks() {
             ui.todoList.innerHTML = '';
+            const bulletinList = document.getElementById('bulletin-task-list');
+            if (bulletinList) bulletinList.innerHTML = '';
+
             appState.tasks.forEach((task, index) => {
+                // Task Maker List
                 const li = document.createElement('li');
+                li.style.background = task.completed ? '#27AE60' : '#2C3E50'; // Solid color
+                li.style.color = 'white';
+                li.style.marginBottom = '10px';
+                li.style.padding = '12px';
+                li.style.borderRadius = '10px';
+
                 if (task.completed) li.classList.add('completed-task');
 
                 const span = document.createElement('span');
-                let displayHtml = task.text;
+                let displayHtml = `<strong>${task.text}</strong>`;
                 if (task.date && task.time) {
-                    displayHtml += ` <span style="font-size:0.8rem; color:#888;">(Due: ${formatDateTime(task.date, task.time)})</span>`;
+                    displayHtml += ` <br><small style="color:#BDC3C7;">(Due: ${formatDateTime(task.date, task.time)})</small>`;
                 }
                 span.innerHTML = displayHtml;
 
                 const checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
                 checkbox.checked = task.completed;
+                checkbox.style.marginRight = '15px';
                 checkbox.addEventListener('change', () => {
                     task.completed = checkbox.checked;
                     if (task.completed) {
@@ -303,6 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 delBtn.textContent = '🗑️';
                 delBtn.style.background = 'none';
                 delBtn.style.border = 'none';
+                delBtn.style.cursor = 'pointer';
                 delBtn.style.marginLeft = '10px';
                 delBtn.addEventListener('click', () => {
                     appState.tasks.splice(index, 1);
@@ -315,7 +327,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 li.appendChild(span);
                 li.appendChild(delBtn);
                 ui.todoList.appendChild(li);
+
+                // Bulletin Board Sync (Only show uncompleted)
+                if (bulletinList && !task.completed) {
+                    const bItem = document.createElement('div');
+                    bItem.style.cssText = 'background: #FFFFFF; color: #2C3E50; padding: 12px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid var(--color-card-bg); display: flex; justify-content: space-between; align-items: center;';
+                    bItem.innerHTML = `
+                        <div>
+                            <strong>${task.text}</strong><br>
+                            <small style="color: #7F8C8D;">${task.time || 'No time set'}</small>
+                        </div>
+                        <button class="btn-primary" style="padding: 5px 10px; font-size: 0.7rem; border-radius: 50%;" onclick="this.parentElement.style.opacity='0.5';">✓</button>
+                    `;
+                    // Add click listener to mark as done from bulletin
+                    bItem.querySelector('button').onclick = () => {
+                        task.completed = true;
+                        saveTasks();
+                        renderTasks();
+                        renderReminders();
+                    };
+                    bulletinList.appendChild(bItem);
+                }
             });
+
+            if (bulletinList && bulletinList.innerHTML === '') {
+                bulletinList.innerHTML = '<p style="color: #7F8C8D; font-style: italic;">All caught up! No active tasks. ☀️</p>';
+            }
         }
 
         ui.addTaskBtn.addEventListener('click', addTask);
@@ -373,7 +410,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- 1. Profile Logic ---
-    const avatars = ['📚', '☁️', '🚀', '🧠', '💻', '🎓', '⚡', '✒️', '🌐', '🕰️', '🌸', '💐', '🎀', '✨', '🦋', '🌺', '💝', '🎨', '📖', '🌷'];
+    const avatars = [
+        '🎓', '🧠', '🎀', '🦋', '💐', '🧪', '🧬', '🚀', '⚽', '🏀', '☁️', '📓', '🦄'
+    ];
 
     // --- Safe Initialization Wrappers ---
 
@@ -381,36 +420,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ui.profileForm) {
         function renderAvatars() {
             ui.avatarContainer.innerHTML = '';
-            avatars.forEach(emoji => {
+            avatars.forEach(item => {
                 const el = document.createElement('button');
-                el.className = 'avatar-btn'; // Updated class
+                el.className = 'avatar-btn';
                 el.type = 'button';
-                el.textContent = emoji;
-                el.setAttribute('aria-label', `Select avatar ${emoji}`);
+
+                if (item.endsWith('.png') || item.endsWith('.jpg') || item.endsWith('.jfif')) {
+                    const img = document.createElement('img');
+                    img.src = item;
+                    img.style.width = '80%';
+                    img.style.height = '80%';
+                    img.style.objectFit = 'contain';
+                    el.appendChild(img);
+                } else {
+                    el.textContent = item;
+                }
+
+                el.setAttribute('aria-label', `Select avatar ${item}`);
                 el.setAttribute('aria-pressed', 'false');
                 el.onclick = () => {
-                    document.querySelectorAll('.avatar-btn').forEach(a => { // Updated selector
+                    document.querySelectorAll('.avatar-btn').forEach(a => {
                         a.classList.remove('selected');
                         a.setAttribute('aria-pressed', 'false');
                     });
                     el.classList.add('selected');
                     el.setAttribute('aria-pressed', 'true');
-                    ui.selectedAvatarInput.value = emoji;
+                    ui.selectedAvatarInput.value = item;
                 };
-                if (appState.profile && appState.profile.avatar === emoji) {
+                if (appState.profile && appState.profile.avatar === item) {
                     el.classList.add('selected');
                     el.setAttribute('aria-pressed', 'true');
-                    ui.selectedAvatarInput.value = emoji;
+                    ui.selectedAvatarInput.value = item;
                 }
                 ui.avatarContainer.appendChild(el);
             });
+        }
+
+        function setAvatarDisplay(el, avatar) {
+            if (!el) return;
+            if (avatar && (avatar.endsWith('.png') || avatar.endsWith('.jpg') || avatar.endsWith('.jfif'))) {
+                el.innerHTML = `<img src="${avatar}" style="width: 100%; height: 100%; object-fit: contain;">`;
+            } else {
+                el.textContent = avatar || '🐰';
+            }
         }
 
         function updateProfileUI() {
             if (appState.profile) {
                 ui.profileForm.classList.add('hidden');
                 ui.profileView.classList.remove('hidden');
-                ui.profileAvatarDisplay.textContent = appState.profile.avatar || '🐰';
+                setAvatarDisplay(ui.profileAvatarDisplay, appState.profile.avatar);
                 ui.profileNicknameDisplay.textContent = appState.profile.nickname;
 
                 // Populate form
@@ -465,9 +524,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ui.profileForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const nickname = document.getElementById('nickname').value;
-            const avatar = ui.selectedAvatarInput.value || '🚀';
-            const gender = document.querySelector('input[name="gender"]:checked')?.value || '';
+            const nickname = document.getElementById('nickname').value.trim();
+            const avatar = ui.selectedAvatarInput.value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value;
+
+            if (!nickname) {
+                alert('Please enter a nickname! ✨');
+                return;
+            }
+            if (!avatar) {
+                alert('Please pick a profile icon! 🎓');
+                return;
+            }
+            if (!gender) {
+                alert('Please select your gender! 🚻');
+                return;
+            }
+
+            // Ask the user if they want to save
+            if (!confirm('Do you want to save your profile details? 💾')) {
+                return;
+            }
 
             appState.profile = { nickname, avatar, gender, age: '', grade: '' };
             localStorage.setItem('sb_profile', JSON.stringify(appState.profile));
@@ -539,12 +616,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 // 3. Fade out and redirect immediately
                 setTimeout(() => {
                     logoutOverlay.classList.remove('show');
-                    localStorage.removeItem('sb_profile');
-                    localStorage.removeItem('sb_tasks');
-                    localStorage.removeItem('sb_badges');
-                    localStorage.removeItem('sb_goals');
-                    localStorage.removeItem('sb_flashcards');
+                    localStorage.clear(); // Clear EVERYTHING as requested
                     window.location.href = 'welcome.html';
+                    setTimeout(() => location.reload(), 100); // Full refresh
                 }, 3500);
             });
         }
@@ -559,7 +633,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             ui.headerGreeting.textContent = `Welcome ${appState.profile.nickname}, time to lock in!`;
             const headerIcon = document.getElementById('header-avatar-icon');
-            if (headerIcon) headerIcon.textContent = appState.profile.avatar;
+            if (headerIcon) {
+                const avatar = appState.profile.avatar;
+                if (avatar && (avatar.endsWith('.png') || avatar.endsWith('.jpg') || avatar.endsWith('.jfif'))) {
+                    headerIcon.innerHTML = `<img src="${avatar}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;">`;
+                } else {
+                    headerIcon.textContent = avatar || '👤';
+                }
+            }
             if (dropdownName) dropdownName.textContent = appState.profile.nickname;
         }
     }
@@ -925,13 +1006,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         timetables.forEach(tt => {
             const div = document.createElement('div');
-            div.style.cssText = 'background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;';
+            div.style.cssText = 'background: #FFFFFF; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 4px solid var(--color-card-bg);';
             div.innerHTML = `
                 <div style="flex: 1; cursor: pointer;" onclick="window.loadTimetableById('${tt.id}')">
-                    <strong style="color: white;">${tt.title}</strong>
-                    <br><small style="color: rgba(255,255,255,0.7);">${new Date(tt.updated).toLocaleDateString()}</small>
+                    <strong style="color: #2C3E50; font-size: 1rem;">${tt.title}</strong>
+                    <br><small style="color: #7B7D7D; font-weight: 600;">${new Date(tt.updated).toLocaleDateString()}</small>
                 </div>
-                <button onclick="window.deleteTimetableById('${tt.id}')" style="background: #E74C3C; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem;">Delete</button>
+                <button onclick="window.deleteTimetableById('${tt.id}')" style="background: #E74C3C; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">Delete</button>
             `;
             container.appendChild(div);
         });
@@ -1454,7 +1535,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     pomoInterval = null;
                     btn.innerText = 'Start';
                     unlockBadge('badge-pomo');
-                    alert(pomoMode === 'study' ? 'Time for a break!' : 'Break over! Back to study.');
+
+                    // Loud notification beep
+                    const beep = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+                    beep.play().catch(err => console.log('Audio play failed', err));
+
+                    alert(pomoMode === 'study' ? 'Time for a break! 🔔' : 'Break over! Back to study. 🔔');
                 }
                 updatePomoDisplay();
             }, 1000);
@@ -1530,8 +1616,8 @@ document.addEventListener('DOMContentLoaded', () => {
         details.style.display = 'block';
         details.innerHTML = `
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
-                <h3 style="text-transform: capitalize; color: #2C3E50; margin: 0;">${type} Careers</h3>
-                <button onclick="document.getElementById('pathway-details').style.display='none'" style="background: #eee; border: none; padding: 5px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem; color: #666;">← Back</button>
+                <h3 style="text-transform: capitalize; color: #000000; margin: 0; font-weight: 800;">${type} Careers</h3>
+                <button onclick="document.getElementById('pathway-details').style.display='none'" style="background: #000000; border: none; padding: 6px 15px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; color: #FFFFFF; font-weight: bold;">← Back</button>
             </div>
         `;
 
@@ -1581,6 +1667,50 @@ document.addEventListener('DOMContentLoaded', () => {
             details.appendChild(div);
         });
     };
+    // --- PWA Installation Logic ---
+    let deferredPrompt;
+    const pwaModal = document.getElementById('pwa-install-modal');
+    const pwaAcceptBtn = document.getElementById('pwa-accept-btn');
+    const pwaDeclineBtn = document.getElementById('pwa-decline-btn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        // Prevent Chrome 67 and earlier from automatically showing the prompt
+        e.preventDefault();
+        // Stash the event so it can be triggered later.
+        deferredPrompt = e;
+
+        // Check if user has already declined in this session
+        const pwaDismissed = localStorage.getItem('sb_pwa_dismissed');
+        if (!pwaDismissed) {
+            // Show the modal after a short delay
+            setTimeout(() => {
+                if (pwaModal) pwaModal.style.display = 'block';
+            }, 5000); // 5 seconds delay to let them settle
+        }
+    });
+
+    if (pwaAcceptBtn) {
+        pwaAcceptBtn.addEventListener('click', () => {
+            if (pwaModal) pwaModal.style.display = 'none';
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the A2HS prompt');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        });
+    }
+
+    if (pwaDeclineBtn) {
+        pwaDeclineBtn.addEventListener('click', () => {
+            if (pwaModal) pwaModal.style.display = 'none';
+            // Store dismissal in localStorage (cleared on logout as requested)
+            localStorage.setItem('sb_pwa_dismissed', 'true');
+        });
+    }
 });
 
 // --- Modal Global Functions ---

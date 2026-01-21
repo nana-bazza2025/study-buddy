@@ -4,7 +4,10 @@ const ASSETS_TO_CACHE = [
     './index.html',
     './style.css',
     './script.js',
-    './bunny.png'
+    './blue.jfif',
+    './pink ullu.jfif',
+    './welcome-bg.jpg',
+    './icon.png'
 ];
 
 self.addEventListener('install', (event) => {
